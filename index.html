@@ -1,0 +1,1248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<link rel="alternate" hreflang="en" href="./">
+<link rel="alternate" hreflang="zh-Hans" href="./zh.html">
+<title>Rethinking Claude Conjecture #163</title>
+<meta name="description" content="We question the validity of Anthropic’s Claude Conjecture #163. We have discovered some obvious biological and chemical constraints that Claude has overlooked.">
+<meta property="og:title" content="Rethinking Claude Conjecture #163">
+<meta property="og:description" content="We question the validity of Anthropic’s Claude Conjecture #163. We have discovered some obvious biological and chemical constraints that Claude has overlooked.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://rethinking-conjecture-163.github.io/petri-dish-holiday-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="Red bacteria form a question mark in a Petri dish beside a green bacterium wearing a Santa hat.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rethinking Claude Conjecture #163">
+<meta name="twitter:description" content="We question the validity of Anthropic’s Claude Conjecture #163. We have discovered some obvious biological and chemical constraints that Claude has overlooked.">
+<meta name="twitter:image" content="https://rethinking-conjecture-163.github.io/petri-dish-holiday-v2.png">
+<meta name="twitter:image:alt" content="Red bacteria form a question mark in a Petri dish beside a green bacterium wearing a Santa hat.">
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<style>:root{
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen,Ubuntu,Cantarell,"Open Sans","Helvetica Neue",sans-serif;
+  --ink:#1e1e1e;--type:#1f1f1f;--muted:#55615a;
+  --leaf:#28653e;--shade:#1f5535;--sage:#8aaa92;--rule:#d6e2d7;
+  --paper:#fff;--tint:#eff7ed;--gap:24px;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:24px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body,h1,h2,h3,p,blockquote,figure,ul,ol{margin:0}
+body{font:400 18px/1.6 var(--font);color:var(--ink);background:var(--paper);word-break:break-word}
+button,a{color:inherit;touch-action:manipulation;cursor:pointer}
+input,button,select,textarea{font:inherit}
+button{border:0;padding:0;background:none}
+a{color:var(--leaf);text-decoration:none}
+article a:not(.permalink){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-skip-ink:none}
+article a:not(.permalink):hover{color:var(--shade);text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--leaf);outline-offset:4px}
+[hidden]{display:none!important}
+::selection{color:#132b1b;background:#cbe8cf}
+main{width:100%;max-width:768px;margin:auto;padding:var(--gap) var(--gap) 10vh}
+article{color:var(--type);counter-reset:point}
+.opening{margin:var(--gap) 0}
+h1,h2,h3,figcaption,caption{color:#000}
+h1,h2,h3{font-weight:700;line-height:1.2}
+h1{font-size:40px;margin-bottom:2px}
+.opening .authors,.opening .affiliations{font-size:15px;line-height:1.6;color:var(--muted);margin:0;text-wrap:pretty}
+.opening .authors{margin-top:12px}
+.opening .authors a{white-space:nowrap}
+.opening .affiliations{font-size:14px;white-space:pre-wrap}
+h2{font-size:32px;margin:32px 0 24px}
+h3{font-size:24px;margin:24px 0 16px}
+.notation-note{margin:32px 0}
+.notation-note summary{list-style:none;cursor:pointer;touch-action:manipulation}
+.notation-note summary::-webkit-details-marker{display:none}
+.notation-note h2{display:flex;align-items:center;margin:0;min-height:44px;font-size:clamp(23px,6.5vw,32px)}
+.notation-note h2::before{content:"";flex:0 0 auto;width:.34em;height:.34em;border:solid var(--shade);border-width:0 .085em .085em 0;transform:rotate(-45deg);margin:0 .6em 0 .1em}
+.notation-note[open] h2::before{transform:translateY(-.08em) rotate(45deg)}
+.notation-note[open] summary{margin-bottom:18px}
+strong{font-weight:700}
+#sec-59{font-weight:400}
+.numhead::before{counter-increment:point;content:counter(point) ". ";font-weight:700}
+.permalink{position:relative;opacity:0;color:var(--leaf);font-size:.85em}
+.permalink::after{position:absolute;content:"#";padding-inline-start:.35em}
+.notation-note .permalink::after{position:static}
+:is(h2,h3):hover .permalink,.permalink:focus-visible{opacity:1}
+.ac-writing .permalink{display:none}
+article p,article ul,article ol,article blockquote{margin:0 0 20px}
+article ul,article ol{padding-inline-start:20px}
+article li{margin-top:5px}
+article li::marker{color:var(--leaf)}
+article ol li::marker{content:counter(list-item) ") "}
+article .manual{padding-inline-start:1.35em;text-indent:-1.35em}
+article blockquote{padding-inline-start:14px;border-inline-start:3px solid var(--leaf)}
+.equation{background:var(--tint);padding:16px 20px;margin:20px 0;border-radius:4px;font-variant-numeric:tabular-nums}
+.equation p+p{margin-top:10px}
+.equation p{margin:0}
+.equation p:nth-child(2){color:var(--shade)}
+.equation p:last-child{font-size:.9em}
+#citation{margin-top:36px;break-inside:avoid}
+.cite-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin-bottom:12px}
+.cite-header h2{margin:0}
+.cite-header button{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:600;color:var(--leaf)}
+.cite-header button:hover{color:var(--shade);text-decoration:underline;text-underline-offset:.2em}
+.cite-header svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+#citation pre{margin:0;padding:clamp(12px,3vw,20px);border:1px solid var(--rule);border-radius:4px;background:#f6f9f5;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font:clamp(13px,2.2vw,15px)/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}
+#biblatex{font:inherit;user-select:all;-webkit-user-select:all}
+@media print{.cite-header button{display:none}}
+/* All seven text images share one measure. Preserve the native aspect ratio. */
+.source-figure{margin:24px 0;position:relative}
+.preview-media{position:relative;width:max-content}
+.source-link{position:absolute;inset:0;pointer-events:none}
+.source-link>span{position:absolute;pointer-events:auto;cursor:pointer}
+.source-link:focus-visible{outline:none}
+.source-link:focus-visible>span{outline:2px solid #126143;outline-offset:1px}
+@media (hover:hover){
+ .source-link:hover>span{box-shadow:inset 0 -1.5px 0 #126143}
+}
+.zoom,#enlarged{background:white}
+.zoom{cursor:zoom-in;display:block;width:100%;position:relative;border-radius:4px;overflow:hidden}
+.zoom img{display:block;width:100%;height:auto}
+#figure-1{margin-block:32px;scroll-margin-top:12px}
+#figure-1 .zoom{
+  --width:min(1260px,94vw);
+  width:var(--width);margin-inline:calc((100% - var(--width))/2);box-shadow:none;
+}
+#figure-1 figcaption{margin-top:18px}
+#figure-1 .zoom svg{display:none}
+#figure-1 .figure-pane,.vertical-caption{display:none}
+/* The two viewBoxes share the original PNG. Keep the wide figure for desktop and print. */
+@media screen and (max-width:768px){
+ #figure-1 .zoom{display:none}
+ #figure-1 .figure-pane{display:block;cursor:zoom-in;width:97vw;margin-inline:calc((100% - 97vw)/2)}
+ #figure-1 .figure-pane+.figure-pane{margin-top:16px}
+ #figure-1 .pane-art{display:block;width:100%;height:auto;overflow:hidden}
+ body:not(.ac-writing) #figure-1 .horizontal-caption{display:none}
+ body:not(.ac-writing) #figure-1 .vertical-caption{display:inline}
+}
+#enlarged .pane-art{display:block;overflow:hidden;cursor:zoom-in;width:95vw;height:auto;max-height:89dvh}
+#enlarged.detail .pane-art{cursor:zoom-out;width:var(--zoom-width);max-height:none}
+.zoom svg,.close svg,.return svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;width:22px;height:22px}
+.zoom svg{position:absolute;right:6px;bottom:6px;opacity:0;background:var(--paper);border-radius:4px;padding:4px;width:30px;height:30px;color:var(--leaf)}
+.zoom:hover svg,.zoom:focus-visible svg{opacity:1}
+figcaption{font-size:14px;line-height:1.5;margin-top:15px}
+.return,.close{color:var(--shade);background:#e3efe3;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;position:fixed;right:30px;bottom:30px;z-index:5}
+.return:hover,.close:hover{color:white;background:var(--shade)}
+.ac-editing .return{display:none}
+#enlarged{padding:0;border:0;max-width:96vw;max-height:90dvh;overscroll-behavior:contain;cursor:zoom-out}
+#enlarged::backdrop{background:#0a1111da}
+#enlarged img{display:block;max-width:95vw;max-height:89dvh;cursor:zoom-in}
+#enlarged:not(.detail) img{width:auto}
+#enlarged.detail img{max-width:none;max-height:none;cursor:zoom-out}
+#enlarged.summary.detail img{width:clamp(1440px,155vw,2800px);height:auto}
+@media(max-width:768px){
+ #enlarged.detail:not(.summary) img{width:var(--reading-width);height:auto}
+}
+#enlarged .close{top:12px;right:12px;bottom:auto}
+body:has(#enlarged[open]){overflow:hidden}
+@media(max-width:1280px){.return{right:8px;bottom:16px;width:36px;height:36px}}
+@media(max-width:915px){.return{display:none}}
+@media(max-width:768px){
+ :root{--gap:14px}
+ .opening .authors,.opening .affiliations{font-size:14px}
+ h1,h2,h3{text-wrap:pretty}
+ .permalink{display:none}
+ .equation{padding:12px 14px}
+ .zoom svg{display:none}
+}
+@media(max-width:360px){
+ .opening .affiliations{white-space:normal}
+}
+@media print{
+ .return,#enlarged,#ac-editor,.zoom svg,.permalink{display:none!important}
+ main{padding:0;max-width:none}
+ body{font-size:11pt}
+ h1,h2,h3{break-after:avoid}
+ .source-figure{break-inside:avoid}
+}
+
+/* Use the extra width for the seven columns only. Keep the reading column centered. */
+.comparison{
+  --measure:min(1024px,90vw);
+  --mark:#126143;
+  --unshown:#a3751c;
+  --query:#951d32;
+  --rule:#d9e6df;
+  width:var(--measure);margin:1.8em 0 2.1em calc((100% - var(--measure))/2);
+  color:var(--ink);font-size:clamp(.92rem,1.18vw,.96rem);
+  line-height:1.35;scroll-margin-top:1.35rem;overflow-wrap:normal;
+}
+.comparison table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:left;font-size:inherit}
+.comparison caption{text-align:left;caption-side:top;font-weight:bold;font-size:1.125rem;line-height:1.35;padding:0 0 .85em;text-wrap:pretty}
+.comparison .c1{width:10.6%}.comparison .c2{width:14.2%}.comparison .c3{width:14.8%}
+.comparison .c4{width:9.8%}.comparison .c5{width:12.8%}.comparison .c6{width:10.7%}
+/* Allocate the extra table width to Length. Keep the other columns at their original sizes. */
+@media screen and (min-width:1061px){
+ .comparison{--base:min(1024px,90vw);--measure:min(1120px,96vw)}
+ .comparison .c1{width:calc(var(--base) * .106)}
+ .comparison .c2{width:calc(var(--base) * .142)}
+ .comparison .c3{width:auto}
+ .comparison .c4{width:calc(var(--base) * .098)}
+ .comparison .c5{width:calc(var(--base) * .128)}
+ .comparison .c6{width:calc(var(--base) * .107)}
+ .comparison .c7{width:calc(var(--base) * .271)}
+}
+.comparison th,.comparison td{padding:.88em .52em;vertical-align:middle}
+.comparison thead{border-top:1.6px solid #0e4b35;border-bottom:1px solid #b7d2c1;background:#e5f2e9;color:#104c36}
+.comparison thead th{font-weight:700;font-size:.95em;line-height:1.18;padding:.72em .52em}
+.comparison thead th:nth-child(n+4):nth-child(-n+6),.comparison .trait{text-align:center}
+.comparison tbody tr{border-bottom:1px solid var(--rule)}
+.comparison tbody tr:last-child{border-bottom:1px solid currentColor}
+.comparison tbody tr:hover:not(.proposed),.comparison tbody tr:focus-within:not(.proposed){background:#f2f9f4}
+.comparison tbody tr.proposed{background:#fdf0f1;border-bottom-color:var(--query)}
+.comparison a{color:var(--mark)}
+.comparison th a{font-weight:700}
+.comparison small{display:block;font-size:.87em;font-weight:400;color:var(--query);margin-top:.22em}
+.comparison .length>div{display:flex;align-items:center;gap:.52em;font-variant-numeric:tabular-nums}
+.comparison .length a{min-width:3em;text-align:right}
+.comparison .scale{flex:1;align-self:center;background:#e2efe7;height:.76em;min-width:0}
+.comparison .scale i{height:100%;display:block;background:var(--mark)}
+.comparison .proposed .scale{background:#f2d5d9}
+.comparison .proposed i{background:var(--query)}
+.comparison .proposed a{color:var(--query)}
+.comparison .mark{display:inline-block;font-size:1.18em;text-align:center;line-height:1;vertical-align:middle}
+.comparison .yes,.comparison .absent{font-size:0;width:1.25rem;height:1.25rem;position:relative}
+.comparison .yes{color:var(--mark)}
+.comparison .absent{color:var(--unshown)}
+.comparison .yes::before,.comparison .absent::before{content:"";position:absolute;inset:0;margin:auto;background:currentColor}
+.comparison .yes::before{width:.92rem;height:.92rem;border-radius:50%}
+.comparison .absent::before{width:1.02rem;height:3px;border-radius:1px}
+.comparison .hypothesis{color:var(--query);font-weight:bold;font-size:1.45em;width:1.25rem}
+.comparison .mobile-label{display:none}
+#enzyme-key{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:.55em 1.2em;margin-top:1em;font-size:.94em;color:var(--type)}
+#enzyme-key>span{display:flex;align-items:center;gap:.55em}
+#enzyme-key .mark{flex:none}
+@media screen and (max-width:1060px){
+ .comparison{width:100%;margin-inline:0;font-size:1rem}
+ .comparison table,.comparison caption,.comparison tbody{display:block;width:100%}
+ .comparison thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+ .comparison colgroup{display:none}
+ .comparison tbody{border-top:1.5px solid var(--mark)}
+ .comparison tbody tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));row-gap:.65em;align-items:baseline;padding:.95em .6em}
+ .comparison tbody th,.comparison tbody td{padding:0;grid-column:span 2}
+ .comparison tbody th{font-size:1.09em}
+ .comparison .length a{min-width:auto}
+ .comparison .length a:after{content:" aa";color:var(--muted);font-size:.9em}
+ .comparison .organism{text-align:center}
+ .comparison .trait{display:flex;flex-direction:column;align-items:center;gap:.38em;align-self:start}
+ .comparison .mobile-label{display:block;line-height:1.13;font-size:.89em;font-weight:bold;text-wrap:balance}
+ .comparison .trait .mark{margin-top:.15rem}
+ .comparison .trait .hypothesis{margin-top:0}
+ .comparison tbody .activity{grid-column:1/-1;line-height:1.43}
+ #enzyme-key{font-size:.9rem}
+}
+@media screen and (max-width:695px){
+ .comparison{font-size:.97rem}
+ .comparison tbody tr{padding-inline:.32em;align-items:center}
+ .comparison tbody th{grid-column:span 2;font-size:1.05em}
+ .comparison .length>div{align-items:flex-end;flex-direction:column-reverse;gap:.32em}
+ .comparison .scale{width:100%;height:.66em;align-self:flex-end;flex:none}
+ .comparison tbody .organism{overflow-wrap:normal;font-size:.94em;hyphens:auto}
+ .comparison .mobile-label{font-size:clamp(.74rem,3.17vw,.875rem);min-height:2.32em;align-content:end}
+ .comparison .trait .mark{margin-top:.04em}
+ #enzyme-key{align-items:flex-start;flex-direction:column}
+}
+@media screen and (max-width:394px){
+ .comparison .organism{font-size:.89em!important}
+ .comparison .mobile-label{font-size:.746rem;letter-spacing:-.012em}
+}
+@media screen and (max-width:350px){
+ .comparison .organism{font-size:.82em!important}
+ .comparison .mobile-label{font-size:.7rem}
+}
+@media print{
+ .comparison{--measure:100%;font-size:8pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .comparison tbody tr{break-inside:avoid}
+ .comparison td,.comparison th,.comparison thead th{padding:.55em .27em}
+ .comparison thead{display:table-header-group}
+ .comparison caption{font-size:11pt}
+}
+
+/* The editor mounts only when ?edit is present. */
+body.ac-editing { padding-bottom:calc(108px + env(safe-area-inset-bottom)); }
+.ac-editing [data-copy] { scroll-margin-bottom:125px; overflow-wrap:anywhere; }
+.ac-writing [data-copy] { cursor:text; caret-color:#345c30; outline-offset:4px; border-radius:2px; }
+.ac-writing [data-copy] a, .ac-writing a[data-copy] { cursor:text; }
+.ac-writing [data-copy]:hover { outline:1px dashed #74865e; background:#345c3006; }
+.ac-writing [data-copy].ac-changed { box-shadow:-3px 0 #628347; }
+.ac-writing [data-copy]:focus { outline:1.5px solid #345c30 !important; background:#6283470d; }
+.ac-writing [data-copy]:empty::before { content:'Type here'; font-style:italic; opacity:.5; pointer-events:none; }
+#ac-editor, #ac-dialog, #ac-format {
+  font:400 .875rem/1.45 var(--font); letter-spacing:0; text-align:left;
+  --ac-accent:#345c30; --ac-ink:#0a1111; --ac-line:#ced2c4;
+}
+#ac-editor *, #ac-dialog *, #ac-format *, #ac-editor, #ac-dialog, #ac-format { box-sizing:border-box; }
+#ac-editor [hidden], #ac-dialog [hidden], #ac-format[hidden], #ac-dialog:not([open]) { display:none !important; }
+#ac-editor, #ac-format {
+  position:fixed; display:flex; align-items:center; color:#fff; background:var(--ac-ink);
+  border:1px solid #ffffff14; box-shadow:0 12px 35px #111e1721,0 2px 8px #111e1712;
+}
+#ac-editor {
+  bottom:max(20px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
+  z-index:9901; gap:14px; padding:9px 10px 9px 18px; border-radius:14px;
+  max-width:calc(100% - 20px); white-space:nowrap;
+}
+#ac-format { z-index:9900; gap:2px; border-radius:8px; padding:4px; }
+#ac-editor button, #ac-format button, #ac-dialog button, #ac-exit {
+  border:0; border-radius:7px; padding:10px 14px; cursor:pointer; gap:7px;
+  display:inline-flex; justify-content:center; align-items:center; white-space:normal;
+  background:none; font:500 .875rem/1.3 var(--font); color:inherit;
+  margin:0; text-decoration:none; text-transform:none; letter-spacing:normal;
+}
+#ac-editor button:disabled, #ac-format button:disabled, #ac-dialog button:disabled { opacity:.52; cursor:default; }
+#ac-editor button:focus-visible, #ac-format button:focus-visible, #ac-exit:focus-visible { outline:2px solid white; outline-offset:1px; }
+#ac-editor button:enabled:hover, #ac-format button:enabled:hover, #ac-exit:hover { background:#ffffff1a; }
+#ac-editor #ac-exit { font-size:1.33rem; line-height:1; color:#e0e9dc; padding:8px 10px; }
+#ac-editor .ac-tabs { display:flex; gap:2px; color:#e0e9dc; }
+#ac-editor .ac-tabs [aria-pressed=true], #ac-editor .ac-tabs [aria-pressed=true]:hover { color:var(--ac-ink); background:white; }
+#ac-editor #ac-state { display:flex; align-items:center; gap:7px; color:#f6f7ed; font-size:.8125rem; }
+#ac-editor #ac-state::before { content:''; width:7px; height:7px; border-radius:50%; background:#bce2e7; }
+#ac-editor.ac-dirty #ac-state::before { background:#e6c16c; }
+#ac-editor #ac-review, #ac-dialog #ac-copy, #ac-dialog #ac-clear { color:white; background:var(--ac-accent); }
+#ac-editor #ac-review:enabled:hover, #ac-dialog #ac-copy:enabled:hover, #ac-dialog #ac-clear:hover { background:#1e401d; }
+#ac-review span { font-size:.75rem; background:#ffffff26; border-radius:4px; padding:1px 6px; }
+#ac-format button { font-size:.8125rem; padding:6px 10px; }
+#ac-format button[data-mark] { font:1rem var(--font); }
+#ac-format button:last-child { border-left:1px solid #ffffff38; border-radius:0; padding-left:13px; }
+
+#ac-dialog {
+  width:min(640px,calc(100% - 24px)); max-width:100%; max-height:90vh; max-height:90dvh;
+  margin:auto; padding:0; background:white; color:var(--ac-ink); border:0; border-radius:15px;
+  box-shadow:0 16px 80px #0a111140; overscroll-behavior:contain;
+}
+#ac-dialog[open] { display:flex; flex-direction:column; }
+#ac-dialog::backdrop { background:#0a111180; backdrop-filter:blur(3px); }
+body:has(#ac-dialog[open]) { overflow:hidden; }
+#ac-dialog .ac-head, #ac-dialog .ac-foot { padding:20px 24px; flex:none; }
+#ac-dialog .ac-head, #ac-dialog .ac-change>div:first-child, #ac-again, #ac-options {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+}
+#ac-dialog .ac-head { border-bottom:1px solid var(--ac-line); }
+#ac-dialog .ac-head span { font-size:.6875rem; letter-spacing:.13em; color:var(--ac-accent); font-weight:bold; }
+#ac-dialog h2 { font:400 1.65rem/1.18 var(--font); letter-spacing:-.025em; margin:4px 0 0; }
+#ac-dialog #ac-back, #ac-dialog #ac-cancel { border:1px solid #ced2c4; padding:9px 14px; }
+#ac-dialog #ac-back:hover, #ac-dialog #ac-cancel:hover { background:#eff2e7; }
+#ac-dialog #ac-diff { min-height:80px; overflow:auto; overflow-wrap:anywhere; padding:0 24px; overscroll-behavior:contain; }
+#ac-dialog #ac-diff:empty { display:none; }
+#ac-dialog .ac-change { padding:14px 0 18px; }
+#ac-dialog .ac-change+.ac-change { border-top:1px solid var(--ac-line); }
+#ac-dialog .ac-change>div:first-child { margin-bottom:8px; font-size:.8125rem; color:#4e5347; }
+#ac-dialog .ac-old, #ac-dialog .ac-new { font-size:.9375rem; line-height:1.48; padding:10px 12px; border-left:2px solid; }
+#ac-dialog .ac-old { color:#794534; background:#fff1e9; border-color:#d79079; }
+#ac-dialog .ac-new { color:#23491e; background:#eff5e9; border-color:#628347; }
+#ac-dialog .ac-foot { border-top:1px solid var(--ac-line); background:#f4f8f3; }
+#ac-dialog .ac-foot p { font-size:.83rem; letter-spacing:0; line-height:1.45; margin:10px 0; color:#4e5347; }
+#ac-dialog #ac-message { margin:0 0 12px; }
+#ac-dialog #ac-message.ac-warning, #ac-dialog a { color:var(--ac-accent); }
+#ac-dialog .ac-change button, #ac-dialog #ac-options button, #ac-dialog #ac-again button {
+  padding:5px 0; font-size:.8125rem; border-radius:0; color:var(--ac-accent);
+}
+#ac-dialog #ac-download { color:#4e5347; }
+#ac-dialog .ac-change button:hover, #ac-dialog #ac-options button:hover, #ac-dialog #ac-again button:hover { text-decoration:underline; text-underline-offset:3px; }
+#ac-dialog #ac-options { margin-top:12px; padding-top:10px; border-top:1px solid var(--ac-line); }
+#ac-dialog #ac-manual { display:block; width:100%; height:66px; margin:8px 0; padding:8px; border:1px solid #ced2c4; border-radius:6px; font-size:1rem; }
+@media (max-width:630px) {
+  #ac-editor {
+    flex-wrap:wrap; justify-content:space-between; width:min(360px,calc(100% - 16px)); bottom:max(8px,env(safe-area-inset-bottom));
+    padding:7px 8px; gap:3px;
+  }
+  #ac-editor #ac-state { justify-content:center; font-size:.75rem; width:100%; padding:1px 0 3px; }
+  #ac-editor button { padding:10px; font-size:.8125rem; gap:5px; }
+  #ac-dialog .ac-head, #ac-dialog .ac-foot { padding:14px 16px; }
+  #ac-dialog #ac-diff { padding:0 16px; }
+  #ac-dialog h2 { font-size:1.38rem; }
+  #ac-dialog[open] { max-height:95dvh; }
+  #ac-dialog #ac-copy { width:100%; }
+}
+@media (max-height:540px) {
+  #ac-dialog[open] { display:block; overflow:auto; }
+  #ac-dialog #ac-diff { overflow:visible; }
+}
+
+
+/* Keep both language choices within reach while reading. */
+.language{
+  position:sticky;top:0;z-index:4;display:flex;justify-content:center;
+  padding:10px var(--gap);background:var(--paper);
+}
+.language-switch{
+  display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;
+  border:1px solid #96bda8;border-radius:999px;background:#f1f8f3;
+  font-size:16px;font-weight:600;line-height:1.2;color:#104c36;
+}
+.language-switch > *{
+  display:grid;place-items:center;min-height:44px;min-width:5.75em;
+  padding:0 .9em;border-radius:inherit;color:inherit;
+}
+.language [aria-current]{background:#126143;color:#fff}
+.language a:hover{background:#d8ecdf;color:#073e2b}
+.language a:focus-visible{outline-offset:2px}
+@media screen{
+  html{scroll-padding-top:84px}
+  main{padding-top:0}
+  .opening{margin-top:8px}
+}
+@media screen and (max-height:420px){.language{position:static}html{scroll-padding-top:16px}}
+@media (forced-colors:active){.language [aria-current]{outline:2px solid currentColor}}
+@media print{.language{display:none}}
+
+/* The editor rebuilds links in editable paragraphs. Keep the Discord logo in CSS. */
+#community a[href^="https://discord.gg/"]{white-space:nowrap}
+#community a[href^="https://discord.gg/"]::before{
+  content:"";display:inline-block;width:1.12em;height:1.12em;vertical-align:-.24em;
+  margin-inline-end:.28em;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg%20fill%3D%22%235865F2%22%20viewBox%3D%220%200%2024%2024%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M20.317%204.3698a19.7913%2019.7913%200%2000-4.8851-1.5152.0741.0741%200%2000-.0785.0371c-.211.3753-.4447.8648-.6083%201.2495-1.8447-.2762-3.68-.2762-5.4868%200-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077%200%2000-.0785-.037%2019.7363%2019.7363%200%2000-4.8852%201.515.0699.0699%200%2000-.0321.0277C.5334%209.0458-.319%2013.5799.0992%2018.0578a.0824.0824%200%2000.0312.0561c2.0528%201.5076%204.0413%202.4228%205.9929%203.0294a.0777.0777%200%2000.0842-.0276c.4616-.6304.8731-1.2952%201.226-1.9942a.076.076%200%2000-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077%200%2001-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743%200%2001.0776-.0105c3.9278%201.7933%208.18%201.7933%2012.0614%200a.0739.0739%200%2001.0785.0095c.1202.099.246.1981.3728.2924a.077.077%200%2001-.0066.1276%2012.2986%2012.2986%200%2001-1.873.8914.0766.0766%200%2000-.0407.1067c.3604.698.7719%201.3628%201.225%201.9932a.076.076%200%2000.0842.0286c1.961-.6067%203.9495-1.5219%206.0023-3.0294a.077.077%200%2000.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061%200%2000-.0312-.0286zM8.02%2015.3312c-1.1825%200-2.1569-1.0857-2.1569-2.419%200-1.3332.9555-2.4189%202.157-2.4189%201.2108%200%202.1757%201.0952%202.1568%202.419%200%201.3332-.9555%202.4189-2.1569%202.4189zm7.9748%200c-1.1825%200-2.1569-1.0857-2.1569-2.419%200-1.3332.9554-2.4189%202.1569-2.4189%201.2108%200%202.1757%201.0952%202.1568%202.419%200%201.3332-.946%202.4189-2.1568%202.4189Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* The contents rail lives in the outer margin, independent of the reading column. */
+.contents{display:none}
+@media screen{
+  .contents{
+    display:block;position:fixed;z-index:5;
+    top:clamp(92px,14vh,146px);left:max(22px,50% - 612px);
+    width:176px;color:#606f68;font:400 14px/1.4 var(--font);word-break:normal;
+  }
+  .contents-title{display:block;margin:0 0 12px 15px;font-size:13px;font-weight:600;color:#41534a}
+  .contents button{display:none}
+  .contents ol{list-style:none;padding:0;border-left:1px solid var(--rule)}
+  .contents a{
+    display:block;padding:7px 0 7px 14px;color:inherit;
+    margin-left:-1px;border-left:2px solid transparent;
+  }
+  .contents a:is(:hover,:focus-visible){color:#104c36}
+  .contents a[aria-current]{border-color:#126143;color:#10583e;font-weight:600}
+  .contents.compact{top:14px;left:max(8px,50% - 360px);width:auto}
+  .contents.compact button{
+    display:flex;gap:6px;align-items:center;justify-content:center;
+    min-height:44px;min-width:44px;padding:0 8px;background:var(--paper);color:#475f53;
+  }
+  .contents.compact .contents-title,.contents.compact button[aria-expanded="false"]+ol{display:none}
+  .contents.compact ol{
+    position:absolute;top:calc(100% + 5px);left:0;width:min(250px,100vw - 20px);
+    max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);overflow:auto;
+    overscroll-behavior:contain;padding:8px 0;background:var(--paper);
+    border:1px solid var(--rule);border-radius:10px;box-shadow:0 5px 22px #14342114;
+  }
+  .contents.compact a{margin:0;padding:11px 16px;min-height:44px}
+  .contents.compact a[aria-current]{background:#f5faf6}
+}
+@media screen and (max-width:430px){.contents button span{display:none}}
+@media screen and (max-width:330px){.language-switch>*{min-width:4.8em;padding:0 .6em}}
+@media screen and (max-height:420px){.contents.compact{position:absolute}}
+@media (forced-colors:active){.contents a[aria-current]{border-color:Highlight}}
+</style>
+</head>
+<body id="top">
+<nav class="language" aria-label="Switch language">
+  <div class="language-switch">
+    <span lang="en" aria-current="page" aria-label="English">English</span>
+    <a href="./zh.html" lang="zh-Hans" hreflang="zh-Hans" aria-label="中文">中文</a>
+  </div>
+</nav>
+<nav class="contents compact" aria-label="On this page" hidden>
+  <span class="contents-title" aria-hidden="true">On this page</span>
+  <button type="button" aria-expanded="false" aria-controls="section-list" aria-label="Contents">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 4h1m3 0h10M2 9h1m3 0h10M2 14h1m3 0h7"/></svg>
+    <span>Contents</span>
+  </button>
+  <ol id="section-list">
+    <li><a href="#conjecture">The conjecture</a></li>
+    <li><a href="#evidence">Evidence</a></li>
+    <li><a href="#proposal">Proposed mechanism</a></li>
+    <li><a href="#precedents">Enzyme precedents</a></li>
+    <li><a href="#table-1">Enzyme comparison</a></li>
+    <li><a href="#reasoning">Reasoning gaps</a></li>
+    <li><a href="#implications">Insights for scaling</a></li>
+    <li><a href="#citation">Citation</a></li>
+    <li><a href="#community">Community</a></li>
+  </ol>
+</nav>
+<main>
+<article>
+<header class="opening">
+<h1 data-copy="final.p1" data-para="1"><strong>Rethinking Claude Conjecture #163</strong></h1>
+<p data-copy="final.authors" data-para="2" class="authors"><a href="https://x.com/mushrooo00m?s=20" target="_blank" rel="noopener noreferrer">Zixiao Jolene Wang</a>*, <a href="https://x.com/haoxuan_tang7" target="_blank" rel="noopener noreferrer">Haoxuan Tang</a>*, <a href="http://abehou.com" target="_blank" rel="noopener noreferrer">Abe Bohan Hou</a>^ (Equal contribution)</p>
+<p data-copy="final.affiliations" data-para="3" class="affiliations">*Harvard University       ^Stanford University</p>
+</header>
+<p data-copy="final.p2" data-para="5">We question the validity of <a href="https://conjectures.claude.com/genome-gazing/163" target="_blank" rel="noopener noreferrer">Anthropic’s Claude Conjecture #163</a>. We have discovered some obvious biological and chemical constraints that Claude has overlooked.</p><p data-copy="final.p3" data-para="6">This raises our broader concern about the biological reasoning capabilities of language models and also gets us into thinking about future paths to scale up frontier models for science.</p>
+<details class="notation-note"><summary><h2 id="sec-7"><span id="notation" data-copy="final.p4" data-para="7"><strong>A note on notation</strong></span><a class="permalink" href="#notation" aria-label="Link to this section"></a></h2></summary><ul><li data-copy="final.p5" data-para="8"><strong>Genes and proteins.</strong> Following standards, gene names are italicized and begin with a lowercase letter (<em>ygiB</em>, <em>ygiC</em>), while protein names are written in regular type with a capital initial (YgiB, YgiC).</li><li data-copy="final.p6" data-para="9"><strong>aa</strong> stands for amino acids. The <a href="https://www.uniprot.org/uniprotkb/P0ADT5/entry" target="_blank" rel="noopener noreferrer">native <em>E. coli</em> K-12 protein YgiC</a> is 386 aa long.</li><li data-copy="final.p7" data-para="10"><strong>Da</strong> stands for dalton, a unit of molecular mass. A mass shift of +1,099.78 Da indicates additional mass relative to that predicted from the sequence.</li><li data-copy="final.p8" data-para="11"><strong>C-terminal tail</strong> refers to the end of a protein chain, often called its <em>tail</em> in this article.</li><li data-copy="final.p9" data-para="12"><strong>Gly (G)</strong> and <strong>Ser (S)</strong> denote the amino acids glycine and serine, respectively.</li></ul></details>
+<section id="conjecture" aria-labelledby="sec-13">
+<h2 id="sec-13"><span data-copy="final.p10" data-para="13"><strong>What is Claude Conjecture #163 about?</strong></span><a class="permalink" href="#conjecture" aria-label="Link to this section"></a></h2>
+<p data-copy="final.p11" data-para="14">Anthropic proposed that the <em>E. coli</em> enzyme YgiC could modify the tail of another protein, YgiB, with a spermidine-containing chain by analyzing computational evidence and mass spectrometry data. They further combined all the evidence and proposed that YgiC catalyzes a nylon-like repeating chain of alternating spermidine and diacid on YgiB.</p>
+<p data-copy="final.p13" data-para="16">We already know that enzymes could modify neighboring proteins in the genome (<a href="https://pubmed.ncbi.nlm.nih.gov/9632726/" target="_blank" rel="noopener noreferrer">Taylor et al., 1998</a>). Also, there is an example of spermidine modification on the C-terminal of a protein (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12270671/" target="_blank" rel="noopener noreferrer">Shao et al., 2025</a>). If what Claude proposed is correct, we would uncover the complete mechanism by which cells stabilize their membranes through polyamine modification, from upstream enzymatic reactions to downstream membrane stabilization.</p></section><section id="evidence" aria-labelledby="sec-18">
+<h2 id="sec-18"><span data-copy="final.p15" data-para="18"><strong>What is their supporting evidence? </strong></span><a class="permalink" href="#evidence" aria-label="Link to this section"></a></h2>
+<p data-copy="final.p16" data-para="19">The case draws on an earlier lab study and Claude’s analyses of bacterial genomes, protein sequences and public mass spectra:</p>
+<p data-copy="final.p18" data-para="21" class="manual">1) In vitro (which means in the test tube rather than in its natural environment — cell), the <em>E. coli</em> enzymes YgiC and YjfC each attached spermidine to triglycine, a model peptide (<a href="https://doi.org/10.1021/acs.biochem.2c00592" target="_blank" rel="noopener noreferrer">Pederick et al., 2023</a>).</p>
+<p data-copy="final.p19" data-para="22" class="manual">2) The <em>E. coli</em> <em>ygiC</em> and <em>ygiB</em> genes consistently appear as adjacent pairs in the DNA of many different bacteria [Conjecture 163, Evidence 1], and the C-terminal tail remains largely unchanged across species [Conjecture 163, Evidence 2].</p>
+<p data-copy="final.p20" data-para="23" class="manual">3) Analyzing public <em>E. coli</em> mass spectra revealed an extra 1,099.78 Da unidentified group at the C-terminus of YgiB, fragmenting in steps of 243.158 Da. [Conjecture 163, Evidence 3]</p>
+<figure class="source-figure" id="figure-1">
+<button type="button" class="zoom" aria-label="Enlarge · Figure 1. Three pieces of evidence and the conjecture." aria-haspopup="dialog">
+<img src="conjecture-163-summary.png" width="2800" height="1040" alt="Figure 1. Three pieces of evidence and the conjecture." loading="lazy">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></button>
+<button type="button" class="figure-pane" aria-label="Enlarge · Evidence" aria-haspopup="dialog">
+<svg class="pane-art" role="img" aria-label="Evidence" viewBox="56 58 1088 962" width="1088" height="962" style="--zoom-width:900px">
+<image href="conjecture-163-summary.png" width="2800" height="1040"/></svg></button>
+<button type="button" class="figure-pane" aria-label="Enlarge · Claude’s Conjecture" aria-haspopup="dialog">
+<svg class="pane-art" role="img" aria-label="Claude’s Conjecture" viewBox="1276 54 1374 816" width="1374" height="816" style="--zoom-width:1120px">
+<image href="conjecture-163-summary.png" width="2800" height="1040"/></svg></button>
+<figcaption data-copy="final.p22" data-para="25"><strong>Figure 1. Three pieces of evidence and the conjecture.</strong></figcaption></figure></section><section id="proposal" aria-labelledby="sec-26">
+<h2 id="sec-26"><span data-copy="final.p23" data-para="26"><strong>What did Anthropic propose?</strong></span><a class="permalink" href="#proposal" aria-label="Link to this section"></a></h2>
+<p data-copy="final.p24" data-para="27">They combined all the evidence and proposed that YgiC might modify the C-terminal tail of YgiB with a nylon-like repeating chain of alternating spermidine and diacid, which is 4×(spermidine–diacid)–spermidine. Together, their proposed follow-ups 1 and 2 could elucidate the molecular mechanism by which cells use polyamine modifications to stabilize their membranes.</p>
+<figure class="source-figure">
+<button type="button" class="zoom" aria-label="Enlarge · What did Anthropic propose?" aria-haspopup="dialog">
+<img src="excerpt-proposal.png" width="2160" height="873" alt="What did Anthropic propose?" loading="lazy">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></button>
+<a class="source-link" href="https://conjectures.claude.com/genome-gazing/163#oqh" aria-label="Claude Conjecture #163 · Potential follow-ups 1" title="Claude Conjecture #163 · Potential follow-ups 1" target="_blank" rel="noopener noreferrer"><span aria-hidden="true" style="left:31.2111%;top:22.5086%;width:17.7639%;height:1.7182%"></span><span aria-hidden="true" style="left:31.2111%;top:14.6048%;width:17.7639%;height:8.5911%"></span><span aria-hidden="true" style="left:38.4514%;top:51.8900%;width:12.5875%;height:1.7182%"></span><span aria-hidden="true" style="left:38.4514%;top:45.7045%;width:12.5875%;height:6.8729%"></span><span aria-hidden="true" style="left:7.9861%;top:60.1375%;width:38.0028%;height:1.7182%"></span><span aria-hidden="true" style="left:7.9861%;top:53.9519%;width:38.0028%;height:6.8729%"></span><span aria-hidden="true" style="left:46.8458%;top:60.1375%;width:26.8153%;height:1.7182%"></span><span aria-hidden="true" style="left:46.8458%;top:53.9519%;width:26.8153%;height:6.8729%"></span><span aria-hidden="true" style="left:55.2250%;top:16.6667%;width:18.0556%;height:6.6838%"></span><span aria-hidden="true" style="left:49.8083%;top:19.0722%;width:5.2778%;height:5.8419%"></span><span aria-hidden="true" style="left:77.0833%;top:28.5223%;width:20.6944%;height:22.2062%"></span><span aria-hidden="true" style="left:77.6389%;top:64.2612%;width:20.9722%;height:11.6564%"></span><span aria-hidden="true" style="left:74.0778%;top:59.7938%;width:3.1444%;height:9.2784%"></span></a></figure>
+<p data-copy="final.p26" data-para="29">This means Claude assigned YgiC three distinct catalytic capabilities:</p>
+<ul><li data-copy="final.p27" data-para="30"><strong>Substrate switching:</strong> Alternating between two different classes of substrates: spermidine and dicarboxylic acids with one active site.</li><li data-copy="final.p28" data-para="31"><strong>Iterative polymerization:</strong> Repeatedly catalyzing the addition of new building blocks to extend the chain.</li><li data-copy="final.p29" data-para="32"><strong>Chain-length control:</strong> Determining when the polymerization process should terminate to get exactly 5 spermidines and one diacid.</li></ul>
+<p data-copy="final.p30" data-para="33">From a comparative enzymology perspective, the proposed mechanism raises a significant challenge. YgiC has only a single active site per monomer (<a href="https://doi.org/10.1021/acs.biochem.2c00592" target="_blank" rel="noopener noreferrer">Pederick et al., 2023</a>). For YgiC to construct the entire chain independently, its active site would need to accommodate the C-terminal tail of YgiB, recognize two chemically distinct building blocks (spermidine and a dicarboxylic acid) and repeatedly catalyze until reaching the chain length.</p>
+<p data-copy="final.p31" data-para="34">Such a mechanism would require considerable flexibility in substrate recognition and catalytic specificity, neither of which has yet been demonstrated in any experiments for YgiC. An alternative explanation is that YgiC participates in only part of the reaction, with one or more additional enzymes contributing to chain assembly.</p>
+<p data-copy="final.active-site" data-para="35">A single active site being able to recognize C-terminal peptide tail of YgiB, spermidine and a diacid (and adding them iteratively back and forth) is just enzymatically very unlikely/almost impossible. If anything, there must be another enzyme involved in this process.</p></section><section id="precedents" aria-labelledby="sec-36">
+<h2 id="sec-36"><span data-copy="final.p32" data-para="36"><strong>Why does Claude think this is possible for a small protein with only 386 amino acids?</strong></span><a class="permalink" href="#precedents" aria-label="Link to this section"></a></h2>
+<p data-copy="final.p33" data-para="37">At the beginning, the Claude Conjecture used the vague phrases <em>‘a chemical group’, ‘a spermidine-containing chain’</em> to describe the proposed reaction, which does not specify whether it is a single-step or multiple-step reaction.</p>
+<figure class="source-figure">
+<button type="button" class="zoom" aria-label="Enlarge · At the beginning, the Claude Conjecture used the vague phrases ‘a chemical group’, ‘a spermidine-containing chain’ to describe the proposed reaction, which does not specify whether it is a single-step or multiple-step reaction." aria-haspopup="dialog">
+<img src="excerpt-significance.png" width="2160" height="639" alt="At the beginning, the Claude Conjecture used the vague phrases ‘a chemical group’, ‘a spermidine-containing chain’ to describe the proposed reaction, which does not specify whether it is a single-step or multiple-step reaction." loading="lazy">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></button>
+<a class="source-link" href="https://conjectures.claude.com/genome-gazing/163#sgh" aria-label="Claude Conjecture #163 · Significance if true" title="Claude Conjecture #163 · Significance if true" target="_blank" rel="noopener noreferrer"><span aria-hidden="true" style="left:44.1944%;top:58.2160%;width:47.3722%;height:9.3897%"></span><span aria-hidden="true" style="left:2.7778%;top:69.4836%;width:74.2583%;height:9.3897%"></span></a></figure>
+<p data-copy="final.p35" data-para="39">After analyzing the mass spectra data in <a href="https://conjectures.claude.com/genome-gazing/163" target="_blank" rel="noopener noreferrer">Evidence 3</a>, Claude interprets the 243.158 Da spacing as a possible repeating unit, therefore proposing “a chain in which spermidines alternate with diacids.” Under Claude’s proposed model, the additional 1,099.78 Da could only be explained by a chain of five spermidine molecules alternating with four dicarboxylic acids. The first spermidine contributes 127.147 Da upon attachment to YgiB, followed by four repeating diacid–spermidine units of 243.158 Da each.</p>
+<div class="equation"><p data-copy="final.p36" data-para="40"><strong>127.147 + 4 × 243.158 = 1,099.779 Da ≈ 1,099.78 Da</strong></p><p data-copy="final.p37" data-para="41"><strong>YgiB–S–D–S–D–S–D–S–D–S</strong></p><p data-copy="final.p38" data-para="42"><strong>where </strong>S = Spermidine, D = Dicarboxylic acid.</p></div>
+<p data-copy="final.p39" data-para="43">In the <a href="https://conjectures.claude.com/genome-gazing/163" target="_blank" rel="noopener noreferrer">first follow-up question</a>, Claude writes that “YgiC might make every link” and cites two precedents. <a href="https://pubmed.ncbi.nlm.nih.gov/21278279/" target="_blank" rel="noopener noreferrer">RimK</a> repeatedly adds glutamate. <a href="https://pubmed.ncbi.nlm.nih.gov/12121990/" target="_blank" rel="noopener noreferrer">TryS </a>from <em>Trypanosoma cruzi</em> attaches glutathione to both ends of spermidine. Neither example shows how YgiC could alternate between adding spermidine and adding a dicarboxylic acid.</p>
+<p data-copy="final.p40" data-para="44">Their underlying reasoning structure is essentially:</p>
+<ul><li data-copy="final.p41" data-para="45">Enzyme A can perform iterative polymerization. (RimK)</li><li data-copy="final.p42" data-para="46">Enzyme B can modify both ends of spermidine. (TryS)</li><li data-copy="final.p43" data-para="47">Enzyme C can attach spermidine to a substrate. (YgiC)</li><li data-copy="final.p44" data-para="48">Enzyme C is similar to Enzyme A and Enzyme B in size.</li><li data-copy="final.p45" data-para="49"><strong><em>Therefore, </em></strong>enzyme C might possess all three capabilities and even control the final chain length (due to mass spectra evidence)</li></ul>
+<figure class="source-figure">
+<button type="button" class="zoom" aria-label="Enlarge · In the first follow-up question, Claude writes that “YgiC might make every link” and cites two precedents" aria-haspopup="dialog">
+<img src="excerpt-precedents.png" width="2160" height="792" alt="In the first follow-up question, Claude writes that “YgiC might make every link” and cites two precedents" loading="lazy">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></button>
+<a class="source-link" href="https://conjectures.claude.com/genome-gazing/163#oqh" aria-label="Claude Conjecture #163 · Potential follow-ups 1" title="Claude Conjecture #163 · Potential follow-ups 1" target="_blank" rel="noopener noreferrer"><span aria-hidden="true" style="left:16.6542%;top:57.5758%;width:77.7639%;height:7.5758%"></span><span aria-hidden="true" style="left:8.3333%;top:66.6667%;width:78.6514%;height:7.5758%"></span><span aria-hidden="true" style="left:8.3333%;top:75.7576%;width:24.6333%;height:7.5758%"></span></a></figure>
+<p data-copy="final.p47" data-para="51">To get a broader understanding of experimentally confirmed enzymes, we therefore include several more relevant examples in Table 1, focusing on protein size and whether this single protein can achieve substrate switching, iterative polymerization and chain-length control.</p>
+<div class="comparison" id="table-1">
+<table role="table" aria-describedby="enzyme-key">
+<caption id="table-1-caption" data-copy="final.p49" data-para="53"><strong>Table 1. Comparing the catalytic capabilities of different enzymes</strong></caption>
+<colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"><col class="c7"></colgroup>
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Enzyme</th><th scope="col" role="columnheader">Source</th><th scope="col" role="columnheader">Length (aa)</th><th scope="col" role="columnheader">Substrate switching</th><th scope="col" role="columnheader">Iterative polymerization</th><th scope="col" role="columnheader">Chain-length control</th><th scope="col" role="columnheader">Catalytic activity</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row">
+<th scope="row" role="rowheader"><a href="https://pubmed.ncbi.nlm.nih.gov/12121990/" target="_blank" rel="noopener noreferrer" title="TryS · Source study"><span data-copy="table1.trys.name">TryS</span></a></th>
+<td role="cell" class="organism"><span data-copy="table1.trys.source"><em>Trypanosoma cruzi</em></span></td>
+<td role="cell" class="length"><div><span class="scale" aria-hidden="true"><i style="width:20.2885%"></i></span><a href="https://www.uniprot.org/uniprotkb/Q9GT49/entry" target="_blank" rel="noopener noreferrer" title="TryS · UniProt"><span data-copy="table1.trys.length">647</span></a></div></td>
+<td role="cell" class="trait"><span aria-hidden="true" class="mobile-label">Substrate switching</span><span class="mark yes" role="img" aria-label="Demonstrated">●</span></td>
+<td role="cell" class="trait"><span aria-hidden="true" class="mobile-label">Iterative polymerization</span><span class="mark absent" role="img" aria-label="Not shown in the cited study">–</span></td>
+<td role="cell" class="trait"><span aria-hidden="true" class="mobile-label">Chain-length control</span><span class="mark absent" role="img" aria-label="Not shown in the cited study">–</span></td>
+<td role="cell" class="activity"><span data-copy="table1.trys.activity">Adds glutathione first to spermidine, then to glutathionylspermidine. Also has weak amidase activity.</span></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><a href="https://pubmed.ncbi.nlm.nih.gov/21278279/" target="_blank" rel="noopener noreferrer" title="RimK · Source study"><span data-copy="table1.rimk.name">RimK</span></a></th>
+<td role="cell" class="organism"><span data-copy="table1.rimk.source"><em>Escherichia coli</em></span></td>
+<td role="cell" class="length"><div><span class="scale" aria-hidden="true"><i style="width:9.4073%"></i></span><a href="https://www.uniprot.org/uniprotkb/P0C0U4/entry" target="_blank" rel="noopener noreferrer" title="RimK · UniProt"><span data-copy="table1.rimk.length">300</span></a></div></td>
+<td role="cell" class="trait"><span aria-hidden="true" class="mobile-label">Substrate switching</span><span class="mark absent" role="img" aria-label="Not shown in the cited study">–</span></td>
+<td role="cell" class="trait"><span aria-hidden="true" class="mobile-label">Iterative polymerization</span><span class="mark yes" role="img" aria-label="Demonstrated">●</span></td>
+<td role="cell" class="trait"><span aria-hidden="true" class="mobile-label">Chain-length control</span><span class="mark absent" role="img" aria-label="Not shown in the cited study">–</span></td>
+<td role="cell" class="activity"><span data-copy="table1.rimk.activity">Adds successive glutamates to the C-terminus of ribosomal protein S6.</span></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><a href="https://pubmed.ncbi.nlm.nih.gov/9388183/" target="_blank" rel="noopener noreferrer" title="Viral HAS · Source study"><span data-copy="table1.viral-has.name">Viral HAS</span></a></th>
+<td role="cell" class="organism"><span data-copy="table1.viral-has.source">PBCV-1</span></td>
+<td role="cell" class="length"><div><span class="scale" aria-hidden="true"><i style="width:17.8112%"></i></span><a href="https://www.uniprot.org/uniprotkb/Q84419/entry" target="_blank" rel="noopener noreferrer" title="Viral HAS · UniProt"><span data-copy="table1.viral-has.length">568</span></a></div></td>
+<td role="cell" class="trait"><span aria-hidden="true" class="mobile-label">Substrate switching</span><span class="mark yes" role="img" aria-label="Demonstrated">●</span></td>
+<td role="cell" class="trait"><span aria-hidden="true" class="mobile-label">Iterative polymerization</span><span class="mark yes" role="img" aria-label="Demonstrated">●</span></td>
+<td role="cell" class="trait"><span aria-hidden="true" class="mobile-label">Chain-length control</span><span class="mark absent" role="img" aria-label="Not shown in the cited study">–</span></td>
+<td role="cell" class="activity"><span data-copy="table1.viral-has.activity">Alternates two sugars to synthesize hyaluronan.</span></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><a href="https://www.nature.com/articles/s41467-022-32834-8" target="_blank" rel="noopener noreferrer" title="CphA1 · Source study"><span data-copy="table1.cpha1.name">CphA1</span></a></th>
+<td role="cell" class="organism"><span data-copy="table1.cpha1.source"><em>Trichodesmium erythraeum</em></span></td>
+<td role="cell" class="length"><div><span class="scale" aria-hidden="true"><i style="width:28.2847%"></i></span><a href="https://www.uniprot.org/uniprotkb/Q113V7/entry" target="_blank" rel="noopener noreferrer" title="CphA1 · UniProt"><span data-copy="table1.cpha1.length">902</span></a></div></td>
+<td role="cell" class="trait"><span aria-hidden="true" class="mobile-label">Substrate switching</span><span class="mark yes" role="img" aria-label="Demonstrated">●</span></td>
+<td role="cell" class="trait"><span aria-hidden="true" class="mobile-label">Iterative polymerization</span><span class="mark yes" role="img" aria-label="Demonstrated">●</span></td>
+<td role="cell" class="trait"><span aria-hidden="true" class="mobile-label">Chain-length control</span><span class="mark absent" role="img" aria-label="Not shown in the cited study">–</span></td>
+<td role="cell" class="activity"><span data-copy="table1.cpha1.activity">The G domain adds Asp to the backbone. The M domain attaches Arg to Asp.</span></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><a href="https://www.nature.com/articles/ncomms15349" target="_blank" rel="noopener noreferrer" title="BbBSLS · Source study"><span data-copy="table1.bbbsls.name">BbBSLS</span></a></th>
+<td role="cell" class="organism"><span data-copy="table1.bbbsls.source"><em>Beauveria bassiana</em></span></td>
+<td role="cell" class="length"><div><span class="scale" aria-hidden="true"><i style="width:98.6516%"></i></span><a href="https://www.uniprot.org/uniprotkb/D1FVF0/entry" target="_blank" rel="noopener noreferrer" title="BbBSLS · UniProt"><span data-copy="table1.bbbsls.length">3,146</span></a></div></td>
+<td role="cell" class="trait"><span aria-hidden="true" class="mobile-label">Substrate switching</span><span class="mark yes" role="img" aria-label="Demonstrated">●</span></td>
+<td role="cell" class="trait"><span aria-hidden="true" class="mobile-label">Iterative polymerization</span><span class="mark yes" role="img" aria-label="Demonstrated">●</span></td>
+<td role="cell" class="trait"><span aria-hidden="true" class="mobile-label">Chain-length control</span><span class="mark yes" role="img" aria-label="Demonstrated">●</span></td>
+<td role="cell" class="activity"><span data-copy="table1.bbbsls.activity">Alternates hydroxy acids and amino acids, then cyclizes four repeats.</span></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader"><a href="https://www.nature.com/articles/ncomms15349" target="_blank" rel="noopener noreferrer" title="BbBEAS · Source study"><span data-copy="table1.bbbeas.name">BbBEAS</span></a></th>
+<td role="cell" class="organism"><span data-copy="table1.bbbeas.source"><em>Beauveria bassiana</em></span></td>
+<td role="cell" class="length"><div><span class="scale" aria-hidden="true"><i style="width:100.0000%"></i></span><a href="https://www.uniprot.org/uniprotkb/B6D9A8/entry" target="_blank" rel="noopener noreferrer" title="BbBEAS · UniProt"><span data-copy="table1.bbbeas.length">3,189</span></a></div></td>
+<td role="cell" class="trait"><span aria-hidden="true" class="mobile-label">Substrate switching</span><span class="mark yes" role="img" aria-label="Demonstrated">●</span></td>
+<td role="cell" class="trait"><span aria-hidden="true" class="mobile-label">Iterative polymerization</span><span class="mark yes" role="img" aria-label="Demonstrated">●</span></td>
+<td role="cell" class="trait"><span aria-hidden="true" class="mobile-label">Chain-length control</span><span class="mark yes" role="img" aria-label="Demonstrated">●</span></td>
+<td role="cell" class="activity"><span data-copy="table1.bbbeas.activity">Alternates hydroxy acids and amino acids, then cyclizes three repeats.</span></td>
+</tr>
+<tr role="row" class="proposed">
+<th scope="row" role="rowheader"><a href="https://conjectures.claude.com/genome-gazing/163" target="_blank" rel="noopener noreferrer" title="Claude Conjecture #163"><span data-copy="table1.ygic-alone.name">YgiC alone</span></a><small>Hypothesis</small></th>
+<td role="cell" class="organism"><span data-copy="table1.ygic-alone.source"><em>Escherichia coli</em></span></td>
+<td role="cell" class="length"><div><span class="scale" aria-hidden="true"><i style="width:12.1041%"></i></span><a href="https://www.uniprot.org/uniprotkb/P0ADT5/entry" target="_blank" rel="noopener noreferrer" title="YgiC alone · UniProt"><span data-copy="table1.ygic-alone.length">386</span></a></div></td>
+<td role="cell" class="trait"><span aria-hidden="true" class="mobile-label">Substrate switching</span><span class="mark hypothesis" role="img" aria-label="Hypothesis">?</span></td>
+<td role="cell" class="trait"><span aria-hidden="true" class="mobile-label">Iterative polymerization</span><span class="mark hypothesis" role="img" aria-label="Hypothesis">?</span></td>
+<td role="cell" class="trait"><span aria-hidden="true" class="mobile-label">Chain-length control</span><span class="mark hypothesis" role="img" aria-label="Hypothesis">?</span></td>
+<td role="cell" class="activity"><span data-copy="table1.ygic-alone.activity">Would build a chain of alternating spermidine and diacid and set its length.</span></td>
+</tr>
+</tbody></table>
+<div id="enzyme-key">
+<span><span class="mark yes" aria-hidden="true">●</span>Demonstrated</span>
+<span><span class="mark absent" aria-hidden="true">–</span>Not shown in the cited study</span>
+<span><span class="mark hypothesis" aria-hidden="true">?</span>Hypothesis</span>
+</div></div>
+<p data-copy="final.p52" data-para="55">A closer comparison comes from the multifunctional synthetases <a href="https://www.nature.com/articles/ncomms15349" target="_blank" rel="noopener noreferrer">BbBEAS and BbBSLS</a>. Both alternate between hydroxy acids and amino acids, carry out repeated polymerization steps, and control the number of incorporated building blocks before cyclization. Their multiple catalytic domains divide the work. At over 3,000 amino acids each, they differ substantially in architecture from the 386 amino acids YgiC. Although size is not the only deciding factor, it does imply that longer enzymes may have room for functional groups that can achieve target catalytic capabilities.</p>
+<p data-copy="final.p55" data-para="56">The comparison highlights a striking gap in Anthropic’s reasoning. For a single 386-residue protein to build the entire chain, it would have to combine all three activities. Of course, we cannot establish an absolute upper limit on what a 386-aa protein can do. Protein length alone does not determine catalytic complexity.</p>
+<p data-copy="final.p56" data-para="57"><strong>The problem is not that a 386-aa enzyme could never perform these reactions. The problem is that Claude’s inference goes far beyond the available evidence and overlooks fundamental biochemical constraints.</strong></p></section><section id="reasoning" aria-labelledby="sec-58">
+<h2 id="sec-58"><span data-copy="final.p57" data-para="58"><strong>What is the problem with LLM reasoning in biology?</strong></span><a class="permalink" href="#reasoning" aria-label="Link to this section"></a></h2>
+<h3 class="numhead" id="sec-59"><span id="consistency" data-copy="final.p58" data-para="59"><strong>It is possible that Claude is not consistently reasoning over one object but keeps modifying the related words around this object</strong>: is it adding ONE group together or adding a SERIES in multiple steps?</span><a class="permalink" href="#consistency" aria-label="Link to this section"></a></h3>
+<p data-copy="final.p59" data-para="60">Compare the wording in <a href="https://conjectures.claude.com/genome-gazing/163" target="_blank" rel="noopener noreferrer">“Significance if true” and the first potential follow-up</a>.</p>
+<p data-copy="final.p60" data-para="61">According to Claude:</p>
+<blockquote data-copy="final.p61" data-para="62"><em>The ligase would</em><strong><em> add a chemical group</em></strong><em>, which could be </em><strong><em>a spermidine-containing chain</em></strong><em>, to this protein’s C-terminal tail.</em></blockquote>
+<p data-copy="final.p62" data-para="63">And later it said</p>
+<blockquote data-copy="final.p63" data-para="64"><em>Is YgiC a polymerase that builds a</em><strong><em> nylon-like spermidine chain</em></strong><em> and sets its length?</em></blockquote>
+<p data-copy="final.p64" data-para="65">Claude might think <em>‘a chemical group, a spermidine-containing chain’</em> (which sounds like a one-step reaction) and <em>‘a nylon-like spermidine chain’</em> (which requires multiple steps) are semantically alike; however, there is a huge difference in the chemical reactions, requiring different catalytic abilities.</p></section><section id="transport" aria-labelledby="sec-66">
+<h3 class="numhead" id="sec-66"><span data-copy="final.p65" data-para="66"><strong>Also, Claude’s reasoning lacks spatial imagination</strong></span><a class="permalink" href="#transport" aria-label="Link to this section"></a></h3>
+<p data-copy="final.p66" data-para="67">Claude <a href="https://conjectures.claude.com/genome-gazing/163" target="_blank" rel="noopener noreferrer">acknowledges a possible access problem</a> in the limitations of evidence 2. What matters here is the distinction between where the YgiB precursor is synthesized and where the mature protein ends up.</p>
+<p data-copy="final.p67" data-para="68">Existing studies identify the two proteins differently:</p>
+<ul><li data-copy="final.p68" data-para="69"><strong>YgiB:</strong> An outer membrane lipoprotein containing a putative type II signal peptide <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2909361/" target="_blank" rel="noopener noreferrer">Dhamdhere and Zgurskaya (2010)</a></li><li data-copy="final.p69" data-para="70"><strong>YgiC:</strong> A cytoplasmic protein  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4858940/" target="_blank" rel="noopener noreferrer">Lee et al. (2016)</a></li></ul>
+<p data-copy="final.p70" data-para="71">How, then, could YgiC access YgiB’s C-terminal tail?</p>
+<p data-copy="final.p71" data-para="72"><strong>Scenario A: YgiB is modified after Sec translocon.</strong> By this stage, two proteins are topologically separated by the inner membrane. Claude would need to justify how YgiC could access the C-terminal tail of mature YgiB across the inner membrane.</p>
+<p data-copy="final.p72" data-para="73"><strong>Scenario B: YgiB is modified before Sec translocon.</strong> In this case, YgiC could theoretically access the YgiB precursor from the cytoplasmic side. However, the modified C-terminal tail would then have to pass through the Sec translocon, where the +1,099.78 Da modification would increase YgiB’s net positive charge by approximately <strong>4–7 charge units</strong>, making it harder to pass the Sec translocon. Yet there is no biological evidence explaining why the cell would benefit from paying such a potentially significant translocation cost.</p>
+<p data-copy="final.p73" data-para="74">But neither scenario was discussed.</p></section><section id="bias" aria-labelledby="sec-75">
+<h3 class="numhead" id="sec-75"><span data-copy="final.p74" data-para="75">Bias over supporting and conflicting evidence</span><a class="permalink" href="#bias" aria-label="Link to this section"></a></h3>
+<p data-copy="final.p75" data-para="76">After Claude analyzed evidence 1/2/3, Claude proposed three solid limitations:</p>
+<ol><li data-copy="final.p76" data-para="77">YgiB may not even directly contact YgiC but just be functionally associated.</li><li data-copy="final.p77" data-para="78">YgiB and YgiC are indeed in two different compartments.</li><li data-copy="final.p78" data-para="79">The mass spectra show no evidence of single-spermidine-modified YgiB.</li></ol>
+<figure class="source-figure">
+<button type="button" class="zoom" aria-label="Enlarge · YgiB may not even directly contact YgiC but just be functionally associated." aria-haspopup="dialog">
+<img src="excerpt-partners.png" width="2160" height="393" alt="YgiB may not even directly contact YgiC but just be functionally associated." loading="lazy">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></button>
+<a class="source-link" href="https://conjectures.claude.com/genome-gazing/163#b-ev-neighbourhood" aria-label="Claude Conjecture #163 · Supporting evidence 1 · Limitations" title="Claude Conjecture #163 · Supporting evidence 1 · Limitations" target="_blank" rel="noopener noreferrer"><span aria-hidden="true" style="left:2.0833%;top:7.6336%;width:17.5000%;height:23.6641%"></span></a></figure>
+<figure class="source-figure">
+<button type="button" class="zoom" aria-label="Enlarge · YgiB and YgiC are indeed in two different compartments." aria-haspopup="dialog">
+<img src="excerpt-export.png" width="2160" height="393" alt="YgiB and YgiC are indeed in two different compartments." loading="lazy">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></button>
+<a class="source-link" href="https://conjectures.claude.com/genome-gazing/163#b-ev-tails" aria-label="Claude Conjecture #163 · Supporting evidence 2 · Limitations" title="Claude Conjecture #163 · Supporting evidence 2 · Limitations" target="_blank" rel="noopener noreferrer"><span aria-hidden="true" style="left:2.0833%;top:7.6336%;width:17.5000%;height:23.6641%"></span></a></figure>
+<figure class="source-figure">
+<button type="button" class="zoom" aria-label="Enlarge · The mass spectra show no evidence of single-spermidine-modified YgiB." aria-haspopup="dialog">
+<img src="excerpt-spectra.png" width="2160" height="321" alt="The mass spectra show no evidence of single-spermidine-modified YgiB." loading="lazy">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></button>
+<a class="source-link" href="https://conjectures.claude.com/genome-gazing/163#b-ev-spectra" aria-label="Claude Conjecture #163 · Supporting evidence 3 · Limitations" title="Claude Conjecture #163 · Supporting evidence 3 · Limitations" target="_blank" rel="noopener noreferrer"><span aria-hidden="true" style="left:2.0833%;top:9.3458%;width:17.5000%;height:28.9720%"></span></a></figure>
+<p data-copy="final.p82" data-para="83">However, after combining the three pieces of evidence, Claude ignored all limitations and aggressively proposed a ‘super’ enzyme that can ‘make every link’.</p></section><section id="occam" aria-labelledby="sec-84">
+<h3 class="numhead" id="sec-84"><span data-copy="final.p83" data-para="84">Occam’s razor in biological reasoning</span><a class="permalink" href="#occam" aria-label="Link to this section"></a></h3>
+<p data-copy="final.p84" data-para="85">In biology, as in science more broadly, there is a classic principle of scientific reasoning known as <strong>Occam’s razor</strong>.</p>
+<p data-copy="final.p85" data-para="86">When several explanations account for the available observations equally well, we generally prefer the one that requires the fewest additional assumptions.</p>
+<p data-copy="final.p86" data-para="87">There is a simpler mechanism that can explain the three findings while still accounting for the limitations of the evidence.</p>
+<p data-copy="final.p87" data-para="88">Firstly, the main cited genetic study, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2909361/" target="_blank" rel="noopener noreferrer">Dhamdhere and Zgurskaya (2010)</a>, also showed that <em>E. coli</em> co-transcribes <em>ygiB</em>, <em>ygiC</em> and their neighbor <em>tolC</em>. Yet their knockout experiments suggest that TolC and YgiB/C can support bacterial growth through independent pathways, where co-transcription could indicate possible functional association, but not necessarily indicate direct interaction.</p>
+<p data-copy="final.p88" data-para="89">Combining the three findings: 1) Conserved gene neighborhood; 2) Conserved C-terminal sequence; 3) Unexplained +1,099.78 Da mass shift</p>
+<figure class="source-figure">
+<button type="button" class="zoom" aria-label="Enlarge · Combining the three findings: 1) Conserved gene neighborhood" aria-haspopup="dialog">
+<img src="excerpt-evidence.png" width="2160" height="750" alt="Combining the three findings: 1) Conserved gene neighborhood" loading="lazy">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></button>
+<a class="source-link" href="https://conjectures.claude.com/genome-gazing/163#b-ev-neighbourhood" aria-label="Claude Conjecture #163 · Supporting evidence 1" title="Claude Conjecture #163 · Supporting evidence 1" target="_blank" rel="noopener noreferrer"><span aria-hidden="true" style="left:93.0556%;top:4.8000%;width:5.0000%;height:14.4000%"></span></a><a class="source-link" href="https://conjectures.claude.com/genome-gazing/163#b-ev-tails" aria-label="Claude Conjecture #163 · Supporting evidence 2" title="Claude Conjecture #163 · Supporting evidence 2" target="_blank" rel="noopener noreferrer"><span aria-hidden="true" style="left:93.0556%;top:38.0000%;width:5.0000%;height:14.4000%"></span></a><a class="source-link" href="https://conjectures.claude.com/genome-gazing/163#b-ev-spectra" aria-label="Claude Conjecture #163 · Supporting evidence 3" title="Claude Conjecture #163 · Supporting evidence 3" target="_blank" rel="noopener noreferrer"><span aria-hidden="true" style="left:93.0556%;top:71.2000%;width:5.0000%;height:14.4000%"></span></a></figure>
+<p data-copy="final.p90" data-para="91">Therefore, functional association could explain the C-terminal consistency as well, under all findings and all limitations. For example, there might be other enzymes that modify YgiB in the periplasm to support bacterial growth, while YgiC provides an additional benefit through intracellular polyamine metabolism, making it likely that these two proteins come together to support bacterial growth under stress. (This might not sound fancy though.)</p>
+<p data-copy="final.p91" data-para="92">The possibility that YgiC could catalyze a nylon-like polymerization reaction naturally attracts attention. However, at this stage, the proposed conjecture is more speculative than grounded, potentially misleading scientists into some fascinating rabbit holes.</p></section><section id="implications" aria-labelledby="sec-93">
+<h2 id="sec-93"><span data-copy="final.p92" data-para="93"><strong>Insights for scaling</strong></span><a class="permalink" href="#implications" aria-label="Link to this section"></a></h2>
+<h3 id="sec-94"><span id="hypotheses" data-copy="final.p93" data-para="94"><strong>Weighing competing hypotheses</strong></span><a class="permalink" href="#hypotheses" aria-label="Link to this section"></a></h3>
+<p data-copy="final.p94" data-para="95">What interests us most about Conjecture #163 is that Claude already possesses much of the scientific knowledge required to challenge its own explanation. It acknowledged several important biological constraints, yet gave them little weight when proposing the mechanism.</p>
+<p data-copy="final.p95" data-para="96">One possibility is that the published papers give models an incomplete picture of how scientists weigh competing explanations. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3702538/" target="_blank" rel="noopener noreferrer">Dwan et al. (2013)</a> documented publication and reporting bias in clinical research. Whether such biases influence a model’s reasoning in this example is an open question. Could training on intermediate research trajectories and discussions that consider rejected hypotheses help models learn how to weigh competing hypotheses?</p></section><section id="spatial" aria-labelledby="sec-97">
+<h3 id="sec-97"><span data-copy="final.p96" data-para="97"><strong>Reasoning about spatial constraints</strong></span><a class="permalink" href="#spatial" aria-label="Link to this section"></a></h3>
+<p data-copy="final.p97" data-para="98">YgiC and YgiB are localized to different cellular compartments but Claude struggled with its spatial constraints. We wonder whether part of the difficulty comes from the representation of scientific knowledge available to foundation models. A sentence describing YgiB as an outer membrane lipoprotein and another describing YgiC as a cytoplasmic enzyme can coexist quite comfortably in a paragraph. However, if we try to draw this reaction on a white board, we will have to decide how and where the two proteins meet.</p>
+<p data-copy="final.p98" data-para="99">This raises many interesting questions about multimodal scaling for scientific domains. Would substantially increasing the proportion of spatial and temporal data in pretraining, including molecular structures, biological simulations and scientists’ intermediate sketches, improve a model’s ability to independently recognize biophysical constraints?</p></section><section id="analogical" aria-labelledby="sec-100">
+<h3 id="sec-100"><span data-copy="final.p99" data-para="100"><strong>Analogical reasoning</strong></span><a class="permalink" href="#analogical" aria-label="Link to this section"></a></h3>
+<p data-copy="final.p100" data-para="101">As we discussed in the comparison accompanying Table 1, Claude draws on <a href="https://pubmed.ncbi.nlm.nih.gov/21278279/" target="_blank" rel="noopener noreferrer">RimK</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/12121990/" target="_blank" rel="noopener noreferrer">TryS</a> as precedents. However, it overlooks that their chemical properties are incompatible comparisons to YgiC for achieving iterative polymerization. Neither explains how YgiC would alternate between two building blocks and control the number of repeats.</p>
+<p data-copy="final.p101" data-para="102">As we scale the amount of scientific knowledge available to frontier models, we suspect it will become increasingly easy to retrieve a precedent for almost any individual feature of a sufficiently complex conjecture. How often can models recognize that the conditions underlying those precedents are mutually incompatible, or that several individually plausible analogies leave an important part of the proposed mechanism unexplained?</p></section>
+<footer id="citation" aria-labelledby="cite-title">
+<div class="cite-header">
+<h2 id="cite-title">Citation<a class="permalink" href="#citation" aria-label="Link to this section"></a></h2>
+<button type="button" hidden data-done="Copied" data-selected="Selected — copy manually" aria-controls="biblatex"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M4 13a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2"/></svg><span aria-live="polite">Copy BibLaTeX</span></button>
+</div>
+<pre><code id="biblatex" lang="en" translate="no">@online{wang2026rethinking,
+  author = {Wang, Zixiao Jolene and Tang, Haoxuan and Hou, Abe Bohan},
+  title  = {{Rethinking Claude Conjecture \#163}},
+  year   = {2026},
+  url    = {https://rethinking-conjecture-163.github.io/}
+}</code></pre>
+</footer>
+<section id="community" aria-labelledby="community-title">
+<h2 id="community-title"><span data-copy="community.en.heading">Join our community</span><a class="permalink" href="#community" aria-label="Link to this section"></a></h2>
+<p data-copy="community.en.invite">Discuss more biology, AI for science, and Claude conjectures with us on our Discord server, <a href="https://discord.gg/AS3ghfdwd" target="_blank" rel="noopener noreferrer">Rethinking Conjectures</a>.</p>
+</section>
+</article>
+</main>
+<a class="return" href="#top" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 12 4l8 8M12 4v16"/></svg></a>
+<dialog aria-label="Enlarged figure" id="enlarged"><button type="button" aria-label="Close" class="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M5 19 19 5"/></svg></button><div class="preview-media"><img alt=""></div></dialog>
+<script>(() => {
+  'use strict';
+  const languageLink=document.querySelector('.language a');
+  function updateLanguageLink(){
+    languageLink.search=location.search;
+    languageLink.hash=location.hash;
+  }
+  updateLanguageLink();
+  addEventListener('hashchange',updateLanguageLink);
+  // Jump to the corresponding section even when the reader scrolled past a deep link.
+  const readingTargets=document.querySelectorAll(
+    'article section[id], #notation, #figure-1, #table-1, #consistency, #hypotheses, #citation'
+  );
+  function linkReadingPosition(){
+    const line=Math.max(128,Math.min(200,innerHeight*.25));
+    let target='';
+    if(scrollY>32){
+      for(const item of readingTargets){
+        if(item.getBoundingClientRect().top>line)break;
+        target=item.id;
+      }
+      if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)target='community';
+    }
+    languageLink.hash=target;
+  }
+  for(const event of ['click','pointerdown','focus','contextmenu'])
+    languageLink.addEventListener(event,linkReadingPosition);
+
+  // Keep the contents out of the way of the two full-width illustrations.
+  const contents=document.querySelector('.contents');
+  const toggle=contents.querySelector('button');
+  const links=[...contents.querySelectorAll('a')];
+  const targets=links.map(link=>document.getElementById(link.hash.slice(1)));
+  const wideMedia=document.querySelectorAll('#figure-1 .zoom, #table-1');
+  const wideScreen=matchMedia('(min-width: 1160px) and (min-height: 620px)');
+  let current, frame;
+  function closeContents(){toggle.setAttribute('aria-expanded','false')}
+  function refreshContents(){
+    frame=0;
+    const line=Math.min(200,Math.max(100,innerHeight*.22));
+    let active=links[0];
+    for(let i=0;i<targets.length;i++){
+      if(targets[i].getBoundingClientRect().top>line)break;
+      active=links[i];
+    }
+    if(scrollY+innerHeight>=document.documentElement.scrollHeight-2){
+      active=location.hash==='#citation' ? links[links.length-2] : links[links.length-1];
+    }
+    // Compare against the expanded rail even while it is folded.
+    const top=Math.max(92,Math.min(innerHeight*.14,146));
+    const right=Math.max(22,innerWidth/2-612)+176;
+    const compact=!wideScreen.matches || [...wideMedia].some(item=>{
+      const r=item.getBoundingClientRect();
+      return r.width && r.left<right+16 && r.bottom>top-12 && r.top<top+375;
+    });
+    if(current!==active){
+      current?.removeAttribute('aria-current');
+      active.setAttribute('aria-current','location');
+      current=active;
+    }
+    if(compact!==contents.classList.contains('compact')){
+      const focused=contents.contains(document.activeElement);
+      closeContents();
+      contents.classList.toggle('compact',compact);
+      if(focused)(compact?toggle:current).focus({preventScroll:true});
+    }
+  }
+  function scheduleContents(){
+    if(!frame)frame=requestAnimationFrame(refreshContents);
+  }
+  toggle.addEventListener('click',()=>{
+    toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'));
+  });
+  contents.querySelector('ol').addEventListener('click',closeContents);
+  contents.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && toggle.getAttribute('aria-expanded')==='true'){
+      closeContents();
+      toggle.focus();
+    }
+  });
+  for(const event of ['pointerdown','focusin'])document.addEventListener(event,e=>{
+    if(!contents.contains(e.target))closeContents();
+  });
+  for(const event of ['scroll','resize','pageshow','hashchange','load'])
+    addEventListener(event,scheduleContents,{passive:true});
+  if('ResizeObserver' in window)new ResizeObserver(scheduleContents).observe(document.querySelector('article'));
+  refreshContents();
+  contents.hidden=false;
+  const home=document.querySelector('.return');
+  function position(){
+    home.hidden=scrollY<innerHeight*.75;
+  }
+  position();
+  for(const kind of ['scroll','pageshow','resize'])addEventListener(kind,position,{passive:true});
+  const old={mass:'precedents',enzymes:'proposal',passage:'transport',genes:'occam',attention:'implications'};
+  function restore(){
+    const name=location.hash.slice(1);
+    if(Object.hasOwn(old,name))document.getElementById(old[name]).scrollIntoView();
+  }
+  restore(); addEventListener('hashchange',restore);
+  const bib=document.getElementById('biblatex');
+  const copy=document.querySelector('#citation button');
+  const status=copy.querySelector('span'), label=status.textContent;
+  let resetCopy;
+  copy.hidden=false;
+  copy.onclick=async()=>{
+    clearTimeout(resetCopy);
+    try{
+      await navigator.clipboard.writeText(bib.textContent);
+      status.textContent=copy.dataset.done;
+    }catch{
+      // Browsers can block clipboard writes in embedded previews.
+      const selection=window.getSelection();
+      selection.selectAllChildren(bib);
+      status.textContent=copy.dataset.selected;
+    }
+    resetCopy=setTimeout(()=>{status.textContent=label},2500);
+  };
+  // Keep the graphic proportional when the author changes a length using ?edit.
+  const lengths=[...document.querySelectorAll('.comparison td.length')];
+  const updateLengths=()=>{
+    const aa=lengths.map(cell=>Number(cell.querySelector('a').textContent.replace(/[\s,]/g,'')));
+    const max=Math.max(1,...aa.filter(Number.isFinite));
+    lengths.forEach((cell,i)=>{
+      const part=Number.isFinite(aa[i]) && aa[i]>0 ? aa[i]/max : 0;
+      cell.querySelector('i').style.width=(100*part)+'%';
+    });
+  };
+  const lengthWatch=new MutationObserver(updateLengths);
+  for(const cell of lengths)lengthWatch.observe(cell.querySelector('a'),{subtree:true,characterData:true,childList:true});
+  const horizontal=document.querySelector('#figure-1 .horizontal-caption');
+  if(horizontal){
+    const vertical=horizontal.nextElementSibling;
+    const syncCaption=()=>{vertical.textContent=horizontal.textContent.replaceAll('左图','上图').replaceAll('右图','下图')};
+    new MutationObserver(syncCaption).observe(horizontal,{childList:true,subtree:true,characterData:true});
+    syncCaption();
+  }
+  const box=document.getElementById('enlarged'), media=box.querySelector('.preview-media');
+  const preview=media.querySelector('img');
+  function focusPoint(image,event){
+    const bounds=image.getBoundingClientRect();
+    if(!event.detail || !bounds.width || !bounds.height)return [0,0];
+    return [(event.clientX-bounds.left)/bounds.width,(event.clientY-bounds.top)/bounds.height];
+  }
+  function centerOn([x,y]){
+    box.scrollLeft=media.clientWidth*x-box.clientWidth/2;
+    box.scrollTop=media.clientHeight*y-box.clientHeight/2;
+  }
+  for(const pane of document.querySelectorAll('#figure-1 .figure-pane')){
+    pane.onclick=event=>{
+      const artwork=pane.querySelector('.pane-art').cloneNode(true);
+      media.replaceChildren(artwork);
+      box.classList.remove('summary');
+      box.classList.add('detail');
+      box.showModal();
+      centerOn(focusPoint(pane,event));
+    };
+  }
+  for(const b of document.querySelectorAll('.zoom')){
+    b.onclick=event=>{
+      const image=b.querySelector('img');
+      const summary=!!b.closest('#figure-1'), point=focusPoint(image,event);
+      box.classList.toggle('summary',summary);
+      box.classList.toggle('detail',summary ? innerWidth<1250 : innerWidth<=768);
+      preview.style.setProperty('--reading-width',image.naturalWidth<1100?'560px':'850px');
+      preview.alt=image.alt;preview.src=image.src;
+      preview.width=image.naturalWidth || image.width;
+      const links=b.parentElement.querySelectorAll('.source-link');
+      media.replaceChildren(preview,...Array.from(links,link=>link.cloneNode(true)));
+      box.showModal();
+      centerOn(point);
+    };
+  }
+  box.querySelector('.close').onclick=()=>box.close();
+  box.onclick=e=>{
+    if(media.firstElementChild.contains(e.target)){
+      const point=focusPoint(media.firstElementChild,e);
+      box.classList.toggle('detail');
+      centerOn(point);
+    }
+    if(e.target===box)box.close();
+  };
+  box.addEventListener('close',()=>box.classList.remove('detail','summary'));
+})();
+
+// The article is complete without JavaScript. Only published overrides live in content.json.
+(async function articleEditor() {
+  'use strict';
+  const edit = new URLSearchParams(location.search).has('edit');
+  const web = /^https?:$/.test(location.protocol);
+  const production = location.origin === 'https://rethinking-conjecture-163.github.io';
+  const repo = 'Rethinking-Conjecture-163/rethinking-conjecture-163.github.io';
+  const storageKey = 'rethinking-conjecture-163:article-draft:v1';
+  const legacyStorageKey = 'anti-conjecture:article-draft:v1';
+  const fields = new Map(), defaults = new Map(), drafts = new Map(), earlierDrafts = new Map();
+  let published = Object.create(null);
+  const originalTitle = document.title;
+  const headline = document.querySelector('h1');
+  const marks = new Map([['b','strong'],['strong','strong'],['i','em'],['em','em'],['sub','sub'],['sup','sup'],['br','br']]);
+
+  // Rebuild the fragment in an inert template. Only citations from this exact
+  // passage in the original article can survive an edit. No arbitrary URLs.
+  function clean(key, html) {
+    const source = document.createElement('template'), out = document.createElement('div');
+    source.innerHTML = html;
+    const links = fields.get(key).links;
+    function walk(parent, target, depth) {
+      if (depth > 40) return;
+      for (const node of parent.childNodes) {
+        if (node.nodeType === 3) { target.append(document.createTextNode(node.data)); continue; }
+        if (node.nodeType !== 1) continue;
+        const tag = node.localName;
+        if (['script','style','template','svg','math','iframe','object','embed','noscript'].includes(tag)) continue;
+        const citation = tag === 'a' && links.get(node.getAttribute('href'));
+        if (citation || marks.has(tag)) {
+          const el = document.createElement(citation ? 'a' : marks.get(tag));
+          if (citation) {
+            el.href = citation.href;
+            if (citation.target === '_blank') { el.target = '_blank'; el.rel = 'noopener noreferrer'; }
+            if (citation.title) el.title = citation.title;
+          }
+          walk(node, el, depth + 1);
+          if (el.textContent || el.querySelector('br') || tag === 'br') target.append(el);
+        } else {
+          if (['p','div','li'].includes(tag) && target.lastChild && target.lastChild.nodeName !== 'BR')
+            target.append(document.createElement('br'));
+          walk(node, target, depth + 1);
+        }
+      }
+    }
+    walk(source.content, out, 0);
+    return out.innerHTML;
+  }
+  function hasText(safe) {
+    const box = document.createElement('template');
+    box.innerHTML = safe;
+    return !!box.content.textContent.trim();
+  }
+  for (const el of document.querySelectorAll('[data-copy]')) {
+    const key = el.dataset.copy;
+    const links = new Map();
+    for (const a of el.querySelectorAll('a[href]')) {
+      const href = a.getAttribute('href');
+      if (/^https?:\/\//i.test(href)) links.set(href, {href, title:a.title, target:a.target});
+    }
+    fields.set(key, {el, links});
+    defaults.set(key, clean(key, el.innerHTML));
+  }
+  const live = key => published[key] ?? defaults.get(key);
+  function draw(key) {
+    const {el} = fields.get(key);
+    const value = drafts.get(key)?.after ?? live(key);
+    if (el.innerHTML !== value) el.innerHTML = value;
+    if (edit) el.classList.toggle('ac-changed', drafts.has(key));
+    if (headline && (el === headline || headline.contains(el))) {
+      document.title = value === defaults.get(key) ? originalTitle :
+        headline.innerText.trim().replace(/\s+/g,' ');
+    }
+  }
+  function paint() { for (const key of fields.keys()) draw(key); }
+  async function readCopy(url, options = {}) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 7000);
+    try {
+      const result = await fetch(url, {cache:'no-store', credentials:'omit', signal:controller.signal, ...options});
+      if (!result.ok) throw Error('Unavailable');
+      const data = await result.json();
+      if (!data || typeof data !== 'object' || Array.isArray(data)) throw Error('Invalid copy');
+      const next = Object.create(null);
+      for (const [key, html] of Object.entries(data)) {
+        if (typeof html !== 'string') throw Error('Invalid text');
+        if (!fields.has(key)) { next[key] = html; continue; }
+        const safe = clean(key, html);
+        if (!hasText(safe)) throw Error('Empty text');
+        next[key] = safe;
+      }
+      return next;
+    } finally { clearTimeout(timer); }
+  }
+
+  const bar = document.createElement('div');
+  bar.id = 'ac-editor';
+  bar.setAttribute('role','region');
+  bar.setAttribute('aria-label','Article editor');
+  if (edit) { bar.textContent = 'Loading article…'; document.body.append(bar); }
+  let loaded = false;
+  if (web) {
+    try {
+      published = await readCopy('./content.json?v=' + Math.floor(Date.now()/60000), {credentials:'same-origin'});
+      loaded = true;
+      for (const key of Object.keys(published)) if (fields.has(key)) draw(key);
+    } catch { /* Keep the embedded article available offline. */ }
+  }
+  if (!edit) return;
+
+  bar.innerHTML = `
+    <span id="ac-state" role="status"></span>
+    <div class="ac-tabs"><button id="ac-edit" aria-pressed="true">Edit</button>
+    <button id="ac-preview" aria-pressed="false">Preview</button></div>
+    <button id="ac-review" disabled>Review <span>0</span></button>
+    <a id="ac-exit" aria-label="Exit editor" title="Exit editor">×</a>`;
+  const format = document.createElement('div');
+  format.hidden = true;
+  format.id = 'ac-format';
+  format.innerHTML = `<button aria-label="Bold" title="Bold" data-mark="bold"><strong>B</strong></button>
+    <button aria-label="Italic" title="Italic" data-mark="italic"><em>I</em></button>
+    <button id="ac-reset">Reset text</button>`;
+  const review = document.createElement('dialog');
+  review.id = 'ac-dialog';
+  review.setAttribute('aria-labelledby','ac-caption');
+  review.innerHTML = `
+    <div class="ac-head"><div><span>Rethinking Conjecture 163</span><h2 id="ac-caption">Review changes</h2></div>
+    <button id="ac-back">Back</button></div>
+    <div id="ac-diff"></div>
+    <div class="ac-foot">
+      <p id="ac-message" role="status"></p>
+      <div id="ac-publish">
+        <button id="ac-copy">Copy &amp; open GitHub</button>
+        <p id="ac-guide">In GitHub, replace all of <strong>content.json</strong> with the copied text and choose <strong>Commit changes</strong> on <strong>main</strong>. Only repository writers can publish.</p>
+        <textarea id="ac-manual" aria-label="Copy these changes manually" readonly hidden></textarea>
+        <div id="ac-again" hidden><a href="https://github.com/${repo}/edit/main/content.json" target="_blank" rel="noopener noreferrer">Open GitHub editor</a>
+          <button id="ac-check">Check publication</button></div>
+      </div>
+      <div id="ac-options"><button id="ac-discard">Discard draft</button><button id="ac-download">Download changes</button></div>
+      <div id="ac-confirm" hidden><p>Discard all edits to this edition on this device?</p>
+        <button id="ac-cancel">Cancel</button> <button id="ac-clear">Discard draft</button></div>
+    </div>`;
+  document.body.append(format, review);
+  document.body.classList.add('ac-editing');
+  const byId = name => document.getElementById('ac-' + name);
+  if (!production) {
+    byId('copy').textContent = 'Copy changes';
+    byId('guide').textContent = 'Publishing requires the GitHub repository to be set up first. Save your edits as content.json to publish later.';
+  }
+  const exitURL = new URL(location.href);
+  exitURL.searchParams.delete('edit');
+  byId('exit').href = exitURL.href;
+  byId('exit').onclick = () => { exitURL.hash = location.hash; byId('exit').href = exitURL.href; };
+  let preview = false, saved = true, active = null, attempt = 0;
+  try {
+    // Upgrade existing drafts on the same origin, including the private preview.
+    const savedDraft = localStorage.getItem(storageKey);
+    const oldDraft = savedDraft === null ? localStorage.getItem(legacyStorageKey) : null;
+    const previous = JSON.parse(savedDraft ?? oldDraft ?? '{}');
+    for (const [key, item] of Object.entries(previous)) {
+      if (typeof item?.after !== 'string' || typeof item?.before !== 'string') continue;
+      if (!fields.has(key)) { earlierDrafts.set(key,item); continue; }
+      const after = clean(key, item.after);
+      if (after !== live(key)) drafts.set(key, {before:clean(key, item.before), after});
+    }
+    if (oldDraft !== null) {
+      localStorage.setItem(storageKey, oldDraft);
+      localStorage.removeItem(legacyStorageKey);
+    }
+  } catch { saved = false; }
+  function status() {
+    byId('state').textContent = drafts.size ? (saved ? 'Draft saved on this device' : 'Draft only in this tab')
+      : preview ? 'Previewing article' : web && !loaded ? 'Local copy · Click text to edit' : 'Click text to edit';
+    byId('review').disabled = !drafts.size;
+    byId('review').querySelector('span').textContent = drafts.size;
+    bar.classList.toggle('ac-dirty', !!drafts.size);
+  }
+  function save() {
+    try {
+      if (drafts.size || earlierDrafts.size) localStorage.setItem(storageKey, JSON.stringify(Object.fromEntries([...earlierDrafts,...drafts])));
+      else localStorage.removeItem(storageKey);
+      saved = true;
+    } catch { saved = false; }
+    status();
+  }
+  function input(key) {
+    const {el} = fields.get(key);
+    const after = clean(key, el.innerHTML);
+    if (after === live(key)) drafts.delete(key);
+    else drafts.set(key, {before:drafts.get(key)?.before ?? live(key), after});
+    el.classList.toggle('ac-changed', drafts.has(key));
+    byId('reset').disabled = !drafts.has(key);
+    save();
+  }
+  function position() {
+    if (!active || preview) { format.hidden = true; return; }
+    const rect = active.getBoundingClientRect();
+    const bottom = bar.getBoundingClientRect().top;
+    format.hidden = rect.bottom < 0 || rect.top > bottom;
+    if (format.hidden) return;
+    format.style.left = Math.max(8, Math.min(rect.left, innerWidth - format.offsetWidth - 8)) + 'px';
+    format.style.top = Math.max(6, rect.top - format.offsetHeight - 7) + 'px';
+  }
+  function mode(next) {
+    preview = next;
+    active = null;
+    format.hidden = true;
+    document.body.classList.toggle('ac-writing', !preview);
+    for (const {el} of fields.values()) {
+      if (preview) el.removeAttribute('contenteditable');
+      else el.setAttribute('contenteditable','true');
+    }
+    byId('edit').setAttribute('aria-pressed', String(!preview));
+    byId('preview').setAttribute('aria-pressed', String(preview));
+    paint();
+    status();
+  }
+  for (const [key, {el}] of fields) {
+    el.addEventListener('focus', () => {
+      if (preview) return;
+      active = el;
+      byId('reset').disabled = !drafts.has(key);
+      if (el.getBoundingClientRect().top > bar.getBoundingClientRect().top - 65)
+        el.scrollIntoView({block:'center',behavior:'instant'});
+      position();
+    });
+    el.addEventListener('blur', () => { draw(key); active = null; format.hidden = true; });
+    el.addEventListener('input', () => { input(key); position(); });
+    el.addEventListener('click', e => { if (!preview && e.target.closest('a')) e.preventDefault(); });
+    el.addEventListener('beforeinput', e => {
+      if (preview) return;
+      if (e.inputType === 'insertParagraph') {
+        e.preventDefault();
+        document.execCommand('insertLineBreak');
+      } else if (/^format/.test(e.inputType) && !['formatBold','formatItalic'].includes(e.inputType)) e.preventDefault();
+    });
+    el.addEventListener('drop', e => { if (!preview) e.preventDefault(); });
+    el.addEventListener('paste', e => {
+      if (preview) return;
+      e.preventDefault();
+      document.execCommand('insertText', false, e.clipboardData.getData('text/plain'));
+    });
+  }
+  window.addEventListener('scroll', position, {passive:true});
+  window.addEventListener('resize', position);
+  window.addEventListener('beforeunload', e => {
+    if (!saved && drafts.size) { e.preventDefault(); e.returnValue = ''; }
+  });
+  format.addEventListener('mousedown', e => e.preventDefault());
+  format.addEventListener('click', e => {
+    const button = e.target.closest('button');
+    if (!button || !active) return;
+    const key = active.dataset.copy;
+    if (button.dataset.mark) { document.execCommand(button.dataset.mark); input(key); }
+    else { drafts.delete(key); draw(key); save(); byId('reset').disabled = true; }
+  });
+  byId('edit').onclick = () => mode(false);
+  byId('preview').onclick = () => mode(true);
+  mode(false);
+
+  function encoded() {
+    const next = Object.assign(Object.create(null), published);
+    for (const [key, item] of drafts) {
+      if (item.after === defaults.get(key)) delete next[key];
+      else next[key] = item.after;
+    }
+    return JSON.stringify(next, null, 2) + '\n';
+  }
+  function message(text, warning = false) {
+    byId('message').textContent = text;
+    byId('message').classList.toggle('ac-warning', warning);
+  }
+  function renderReview() {
+    const diff = byId('diff');
+    diff.replaceChildren();
+    byId('manual').hidden = byId('again').hidden = byId('confirm').hidden = true;
+    byId('options').hidden = byId('publish').hidden = !drafts.size;
+    if (!drafts.size) { review.close(); return false; }
+    byId('caption').textContent = 'Review ' + drafts.size + (drafts.size === 1 ? ' change' : ' changes');
+    let blocked = false;
+    for (const [key, item] of drafts) {
+      const card = document.createElement('div');
+      card.className = 'ac-change';
+      card.innerHTML = '<div><b></b><button>Revert</button></div><div class="ac-old"></div><div class="ac-new"></div>';
+      const el = fields.get(key).el;
+      const section = el.closest('section')?.querySelector('h2,h3') || headline;
+      card.querySelector('b').textContent = section?.textContent.trim() || key;
+      card.querySelector('.ac-old').innerHTML = live(key);
+      card.querySelector('.ac-new').innerHTML = item.after;
+      card.querySelector('button').onclick = () => { drafts.delete(key); draw(key); save(); renderReview(); };
+      if (!hasText(item.after)) {
+        blocked = true;
+        card.querySelector('.ac-new').textContent = 'This passage is empty. Add text or revert the edit.';
+      }
+      if (item.before !== live(key)) {
+        blocked = true;
+        const keep = document.createElement('button');
+        keep.textContent = 'The published text changed. Keep my version';
+        keep.onclick = () => { item.before = live(key); save(); renderReview(); };
+        card.append(keep);
+      }
+      diff.append(card);
+    }
+    byId('publish').hidden = blocked;
+    byId('download').disabled = blocked;
+    message(blocked ? 'Resolve the flagged passages before publishing.' :
+      production ? 'Your draft stays in this browser until you commit the file on GitHub.' :
+      'Your draft stays in this browser. Copy or download it to take it with you.', blocked);
+    if (!review.open) review.showModal();
+    return !blocked;
+  }
+  // Refresh the full file before copying, preserving edits to unrelated passages.
+  async function check(verify = false) {
+    if (!production || !drafts.size) return;
+    const id = ++attempt;
+    byId('copy').disabled = byId('download').disabled = byId('check').disabled = true;
+    message('Checking the latest published text…');
+    try {
+      const next = await readCopy('https://api.github.com/repos/' + repo + '/contents/content.json?ref=main',
+        {headers:{Accept:'application/vnd.github.raw+json'}});
+      if (id !== attempt) return;
+      published = next;
+      for (const [key, item] of drafts) if (item.after === live(key)) drafts.delete(key);
+      paint();
+      save();
+      if (!drafts.size) {
+        byId('caption').textContent = 'Saved to GitHub';
+        byId('diff').replaceChildren();
+        byId('publish').hidden = byId('options').hidden = true;
+        message('Your text is on main. GitHub Pages may take a few minutes to refresh.');
+      } else if (renderReview() && verify) {
+        byId('again').hidden = false;
+        message('Your edits are still pending. Check again after committing to main.');
+      }
+    } catch {
+      if (id !== attempt) return;
+      if (renderReview()) message('Couldn’t check GitHub. Compare the latest file before replacing any text.', true);
+    } finally {
+      if (id === attempt) byId('copy').disabled = byId('check').disabled = false;
+    }
+  }
+  byId('review').onclick = () => { renderReview(); check(); };
+  byId('back').onclick = () => review.close();
+  review.addEventListener('close', () => {
+    attempt++;
+    byId('manual').value = '';
+    byId('check').disabled = byId('copy').disabled = false;
+  });
+  byId('check').hidden = !production;
+  byId('check').onclick = () => check(true);
+  byId('discard').onclick = () => {
+    attempt++;
+    byId('confirm').hidden = false;
+    byId('options').hidden = byId('publish').hidden = true;
+    byId('cancel').focus();
+  };
+  byId('cancel').onclick = () => { renderReview(); check(); };
+  byId('clear').onclick = () => { drafts.clear(); paint(); save(); review.close(); };
+  byId('download').onclick = () => {
+    const a = document.createElement('a');
+    a.download = 'content.json';
+    a.href = URL.createObjectURL(new Blob([encoded()], {type:'application/json'}));
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  };
+  byId('copy').onclick = async () => {
+    const text = encoded(), id = attempt;
+    byId('again').hidden = !production;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (attempt !== id) return;
+      message(production ? 'Copied. Paste into GitHub and commit to main to publish.' : 'Changes copied. Paste them into a file named content.json.');
+      if (production) byId('again').querySelector('a').click();
+    } catch {
+      if (attempt !== id) return;
+      const manual = byId('manual');
+      manual.value = text;
+      manual.hidden = false;
+      manual.select();
+      message(production ? 'Copy the selected text below, then open GitHub.' : 'Copy the selected text below to save your changes.', true);
+    }
+  };
+})();
+
+</script>
+</body></html>
